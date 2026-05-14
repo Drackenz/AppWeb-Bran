@@ -1,0 +1,78 @@
+﻿@page
+@model ApplicacionWeb_Bran.Pages.ListarEmpleadosContablesModel
+
+@{
+    ViewData["Title"] = "ListarEmpleadosContables";
+}
+
+<h1>ListarEmpleadosContables</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.EmpleadosContables[0].RegistrosCreados)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EmpleadosContables[0].FacturasCreadas)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EmpleadosContables[0].Nombre)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EmpleadosContables[0].Edad)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EmpleadosContables[0].Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EmpleadosContables[0].Direccion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EmpleadosContables[0].Telefono)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EmpleadosContables[0].Departamento)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.EmpleadosContables) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.RegistrosCreados)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FacturasCreadas)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Edad)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Direccion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Telefono)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Departamento)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

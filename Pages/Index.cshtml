@@ -1,0 +1,26 @@
+﻿@page
+@model IndexModel
+
+<div class="text-center">
+    <h1>Bienvenido a mi sitio web</h1>
+    <p>Aquí podrá encontrar las mejores ofertas en libros y revistas.</p>
+</div>
+
+<div class="card mt-3">
+    <h3 class="card-header">Visitantes:</h3>
+    <ul>
+        @foreach (var i in Model.visitantes)
+        {
+            <li>@i</li>
+        }
+    </ul>
+</div>
+
+
+<div class="card mt-3">
+    <h3 class="card-header">Información de la página:</h3>
+    <div class="card-body">
+        <p>Esta página fue creada el: @Model.FechaCreacion.ToString("dd-MM-yyyy")</p>
+        <p>Hace <strong>@Model.DiasTranscurridos días</strong> que fue creada.</p>
+    </div>
+</div>
